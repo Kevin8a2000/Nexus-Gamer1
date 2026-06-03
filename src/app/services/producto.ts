@@ -6,7 +6,7 @@ import { inject } from '@angular/core';
 export class ProductoService {
   
   private http = inject(HttpClient);
-  private apiUrl = '';
+  private apiUrl = 'https://nexus-gamer1.onrender.com/api';
 
  private getAuthHeaders() {
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
