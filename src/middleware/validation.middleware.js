@@ -121,26 +121,34 @@ const validarProducto = [
   body('nombre')
     .trim()
     .notEmpty().withMessage('El nombre es obligatorio')
-    .isLength({ min: 3, max: 100 }).withMessage('El nombre debe tener entre 3 y 100 caracteres')
+    .isLength({ min: 2, max: 100 }).withMessage('El nombre debe tener entre 2 y 100 caracteres')
     .custom(noContienePalabrasClaveXSS)
-    .escape(), // Escapa caracteres especiales
-  
+    .escape(),
+
   body('categoria')
     .trim()
     .notEmpty().withMessage('La categoría es obligatoria')
-    .isIn(['Smartphones', 'Laptops', 'Tablets', 'Accesorios', 'Computadores de Escritorio', 'Audio', 'Televisores', 'Cámaras', 'Wearables', 'Otro'])
+    .isIn([
+      'Consolas',
+      'Videojuegos',
+      'Controles',
+      'Sillas gamer',
+      'Monitores'
+    ])
     .withMessage('Categoría no válida'),
-  
+
   body('ubicacion')
     .trim()
     .notEmpty().withMessage('La ubicación es obligatoria')
-    .isLength({ min: 2, max: 50 }).withMessage('La ubicación debe tener entre 2 y 50 caracteres')
+    .isLength({ min: 2, max: 50 })
+    .withMessage('La ubicación debe tener entre 2 y 50 caracteres')
     .custom(noContienePalabrasClaveXSS)
-    .escape(), // Escapa caracteres especiales
-  
+    .escape(),
+
   body('precio')
     .notEmpty().withMessage('El precio es obligatorio')
-    .isFloat({ min: 0 }).withMessage('El precio debe ser un número válido mayor o igual a 0'),
+    .isFloat({ min: 0 })
+    .withMessage('El precio debe ser un número válido mayor o igual a 0'),
 
   body('imagen')
     .optional()
