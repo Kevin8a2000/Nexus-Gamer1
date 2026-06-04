@@ -7,7 +7,7 @@ const WHITELIST = [
   'http://localhost:4200',        // Angular local
   'http://localhost:3000',        // Backend local
   'http://localhost:3001',        // Alternativa local
-  'https://nexus-gamer1-frontend.vercel.app', // Frontend en Vercel
+  'https://nexus-gamer1.vercel.app', // Frontend en Vercel
   'https://nexus-gamer1.onrender.com', // Backend en Render
 ];
 
